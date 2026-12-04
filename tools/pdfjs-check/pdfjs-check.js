@@ -35,7 +35,7 @@ for (const f of fs.readdirSync(corpusDir).filter(f => f.endsWith('.txt'))) {
   }
 }
 
-const clean = s => s.replace(/[\u034F\u200E\u200F\u202A-\u202E\u2066-\u2069]/g, '').replace(/\s+/g, '');
+const clean = s => s.replace(/[\u034F\p{Bidi_Control}]/gu, '').replace(/\s+/g, '');
 const cps = s => [...s].map(c => c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0')).join(' ');
 
 // The text of a whole document: each page is scrolled into view, because the viewer builds the text layer of the pages near the window only.
