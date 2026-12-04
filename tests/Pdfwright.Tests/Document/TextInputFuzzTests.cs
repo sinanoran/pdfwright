@@ -26,7 +26,7 @@ public class TextInputFuzzTests
 {
     private static readonly string[] Words =
     [
-        "Revenue", "KPI", "Zażółć", "naïve", "42,5%", "Привет", "مرحبا", "שלום", "नमस्ते", "สวัสดี", "বাংলা", "தமிழ்", "漢字", "한글", "😀", "é", "‍", "‏", "‮", " ", "  ", "\t", "-",
+        "Revenue", "KPI", "Zażółć", "naïve", "42,5%", "Привет", "مرحبا", "שלום", "नमस्ते", "สวัสดี", "বাংলা", "தமிழ்", "漢字", "한글", "😀", "é", "\u200D", "\u200F", "\u202E", " ", "  ", "\t", "-",
     ];
 
     private static readonly string[] Specials = [.. TextInputKit.Specials.Select(s => s.Text).Where(s => s.Length > 0)];
@@ -185,7 +185,7 @@ public class TextInputFuzzTests
         int at = 0;
         foreach (string input in body)
         {
-            string expected = Comparable(Pdfwright.Text.TextNormalizer.Normalize(input)).Replace('﻿', '⁠').Replace('￾', '�');
+            string expected = Comparable(Pdfwright.Text.TextNormalizer.Normalize(input)).Replace('\uFEFF', '\u2060').Replace('￾', '�');
             int found = text.IndexOf(expected, at, StringComparison.Ordinal);
             Assert.True(found >= 0, $"{name}: the text layer does not have, in order, the text of {Hex(input)} (expected {Hex(expected)})");
             at = found + expected.Length;

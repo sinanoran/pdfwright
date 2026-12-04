@@ -43,7 +43,7 @@ public class TextShaperTests
         using ShapingFont latin = Load("NotoSans-Regular.ttf");
         using ShapingFont hebrew = Load("NotoSansHebrew-Regular.ttf");
 
-        ShapedParagraph paragraph = TextShaper.Shape("1️ ש‏לום\tend", [hebrew, latin]);
+        ShapedParagraph paragraph = TextShaper.Shape("1️ ש\u200Fלום\tend", [hebrew, latin]);
 
         Assert.Empty(paragraph.Missing);
         Assert.True(TextShaper.NeedsNoGlyph(0x200D));

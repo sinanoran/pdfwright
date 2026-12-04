@@ -42,7 +42,7 @@ public class EmbeddedFontCodeTests
         }
     }
 
-    private static readonly string?[] Texts = [null, string.Empty, "a", "b", "fi", "é", "‌", "ab", "A", "ال"];
+    private static readonly string?[] Texts = [null, string.Empty, "a", "b", "fi", "é", "\u200C", "ab", "A", "ال"];
 
     public static TheoryData<int> Seeds() => [1, 2, 3, 4, 5, 6, 7, 8];
 

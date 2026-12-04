@@ -15,7 +15,7 @@ public class ShapingFastPathTests
     private static readonly string[] Pieces =
     [
         "hello", "World", "Row 12 cell 3 text", "price: $9.99", "(a [b] {c})", "x\ty", " ", "  ", "-", "1,234.5", "é", "straße", "İstanbul", "ıi",
-        "مرحبا", "العربية", "ـ", "123", "שלום", "עברית", "ִ", "‏", "‍", "😀", "日本語", "नमस्ते", "สวัสดี", "ก็", "̇", "—", "“q”", "­", "Á̂",
+        "مرحبا", "العربية", "ـ", "123", "שלום", "עברית", "ִ", "\u200F", "\u200D", "😀", "日本語", "नमस्ते", "สวัสดี", "ก็", "̇", "—", "“q”", "\u00AD", "Á̂",
     ];
 
     private static string Random(Random random, int words)

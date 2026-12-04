@@ -73,7 +73,7 @@ public class BreakEdgeTests
     [Fact]
     public void An_emoji_in_a_string_is_one_grapheme_and_breaks_as_one_character()
     {
-        int[] codePoints = UnicodeText.CodePoints("a😀‍😀 b", out int[] index);
+        int[] codePoints = UnicodeText.CodePoints("a😀\u200D😀 b", out int[] index);
 
         bool[] graphemes = UnicodeGraphemeBreaker.Boundaries(codePoints);
 

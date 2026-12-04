@@ -42,7 +42,7 @@ public class DocumentationSnippetTests
     {
         _pdf = pdf;
         using UglyToad.PdfPig.PdfDocument read = UglyToad.PdfPig.PdfDocument.Open(pdf);
-        return [.. read.GetPages().Select((Page p) => p.Text.Replace("͏", string.Empty, StringComparison.Ordinal))];
+        return [.. read.GetPages().Select((Page p) => p.Text.Replace("\u034F", string.Empty, StringComparison.Ordinal))];
     }
 
     private async Task<string[]> SaveAndReadAsync(PdfDocument document, CancellationToken cancellationToken)
@@ -583,7 +583,7 @@ public class DocumentationSnippetTests
             DefaultStyle = new TextStyle { Family = "Noto Sans Arabic", Language = "ar" },
             Direction = TextDirection.RightToLeft,
             // "Page" and the numbers: the numbers sit inside a left-to-right isolate (U+2066 ... U+2069), so "1 / 3" keeps its order, and the footer stays a right-to-left line.
-            Footer = page => new Paragraph($"صفحة ⁦{page.Number} / {page.Count}⁩"),
+            Footer = page => new Paragraph($"صفحة \u2066{page.Number} / {page.Count}\u2069"),
         });
         // </snippet>
 

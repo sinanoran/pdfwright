@@ -33,6 +33,17 @@ internal static class Golden
             return;
         }
 
+        // A copy of the repository may hold a golden file's SHA-256 (name.sha256) in place of the file. The check is the same.
+        string hashFile = source + ".sha256";
+        if (!File.Exists(source) && File.Exists(hashFile))
+        {
+            string recorded = File.ReadAllText(hashFile).Trim();
+            Assert.True(
+                Hash(actual) == recorded,
+                $"{name} differs from the golden file: SHA-256 {recorded} expected, {Hash(actual)} written. This copy holds only the hash; compare with the file in the repository.");
+            return;
+        }
+
         Assert.True(File.Exists(source), $"{name} is not in Golden/; create it with PDFWRIGHT_UPDATE_GOLDENS=1");
         byte[] expected = File.ReadAllBytes(source);
         if (Hash(expected) == Hash(actual))

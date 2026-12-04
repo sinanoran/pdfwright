@@ -35,7 +35,7 @@ internal sealed class PageCorpus
     internal static PageCorpus Load(string path)
     {
         string content = StrictUtf8.GetString(File.ReadAllBytes(path));
-        Assert.False(content.StartsWith('﻿'), $"{Path.GetFileName(path)} starts with a byte-order mark");
+        Assert.False(content.StartsWith('\uFEFF'), $"{Path.GetFileName(path)} starts with a byte-order mark");
         string name = Path.GetFileName(path);
         Assert.True(content.IsNormalized(NormalizationForm.FormC), $"{name} is not in NFC");
 

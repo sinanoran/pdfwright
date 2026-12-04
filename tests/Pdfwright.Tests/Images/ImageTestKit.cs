@@ -225,7 +225,7 @@ internal static class ImageTestKit
 
     private static uint Crc(ReadOnlySpan<byte> type, ReadOnlySpan<byte> data)
     {
-        // The bitwise definition, written out so that the tests do not share a table with the code they check.
+        // The bitwise definition, written out so that the tests check the code against their own CRC and not its table.
         uint crc = 0xFFFFFFFF;
         foreach (byte[] part in new[] { type.ToArray(), data.ToArray() })
         {

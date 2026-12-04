@@ -85,7 +85,7 @@ public class EmbeddedFontTests
         return [.. codes];
     }
 
-    private static string Squeeze(string text) => new(text.Where(c => !char.IsWhiteSpace(c) && c is not ('‌' or '‍')).ToArray());
+    private static string Squeeze(string text) => new(text.Where(c => !char.IsWhiteSpace(c) && c is not ('\u200C' or '\u200D')).ToArray());
 
     [Theory]
     [MemberData(nameof(PlainCases))]
