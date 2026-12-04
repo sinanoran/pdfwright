@@ -8,6 +8,9 @@ namespace Pdfwright.UnicodeGen;
 /// </summary>
 public static class UnicodeDataFile
 {
+    /// <summary>Whether the file is there, plain or gzipped. An upload of the repository may leave a file out.</summary>
+    public static bool Exists(string path) => File.Exists(path) || File.Exists(path + ".gz");
+
     /// <summary>The bytes of the file, from the plain file if it is there and from its <c>.gz</c> copy if not.</summary>
     public static byte[] ReadAllBytes(string path)
     {

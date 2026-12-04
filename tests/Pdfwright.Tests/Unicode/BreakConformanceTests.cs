@@ -87,6 +87,11 @@ public class BreakConformanceTests
     [Fact]
     public void The_generated_character_tables_are_what_the_generator_makes_of_the_data()
     {
+        if (!UnicodeDataFile.Exists(DataFile("UnicodeData.txt")))
+        {
+            Assert.Skip("UnicodeData.txt is not in this copy of the repository; the tables are checked in CI.");
+        }
+
         string committed = File.ReadAllText(Path.Combine(TestPaths.RepositoryRoot, "src", "Pdfwright", "Unicode", "CharacterTables.g.cs")).Replace("\r\n", "\n", StringComparison.Ordinal);
 
         Assert.Equal(PropertyDataGenerator.Generate(Path.Combine(TestPaths.RepositoryRoot, "data", "unicode", "18.0.0")), committed);
