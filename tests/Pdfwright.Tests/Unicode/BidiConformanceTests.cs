@@ -1,5 +1,6 @@
 using System.Globalization;
 using Pdfwright.Unicode;
+using Pdfwright.UnicodeGen;
 
 namespace Pdfwright.Tests.Unicode;
 
@@ -60,7 +61,7 @@ public class BidiConformanceTests
         List<string> failures = [];
         string expectedLevels = string.Empty;
         string expectedOrder = string.Empty;
-        foreach (string raw in File.ReadLines(DataFile("BidiTest.txt")))
+        foreach (string raw in UnicodeDataFile.ReadLines(DataFile("BidiTest.txt")))
         {
             if (raw.Length == 0 || raw[0] == '#')
             {
@@ -108,7 +109,7 @@ public class BidiConformanceTests
     {
         int rows = 0;
         List<string> failures = [];
-        foreach (string raw in File.ReadLines(DataFile("BidiCharacterTest.txt")))
+        foreach (string raw in UnicodeDataFile.ReadLines(DataFile("BidiCharacterTest.txt")))
         {
             if (raw.Length == 0 || raw[0] == '#')
             {

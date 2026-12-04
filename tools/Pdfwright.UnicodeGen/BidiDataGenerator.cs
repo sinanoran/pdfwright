@@ -117,7 +117,7 @@ public static class BidiDataGenerator
     /// <summary>The data lines of a UCD file: the fields before the comment, split on semicolons and trimmed.</summary>
     internal static IEnumerable<string[]> DataLines(string path)
     {
-        foreach (string raw in File.ReadLines(path))
+        foreach (string raw in UnicodeDataFile.ReadLines(path))
         {
             string line = raw.Contains('#', StringComparison.Ordinal) ? raw[..raw.IndexOf('#', StringComparison.Ordinal)] : raw;
             if (line.Trim().Length == 0)
@@ -132,7 +132,7 @@ public static class BidiDataGenerator
     private static void ReadClasses(string path, byte[] classes)
     {
         // The defaults for code points the file does not list are in its @missing lines, from the general to the specific.
-        foreach (string line in File.ReadLines(path))
+        foreach (string line in UnicodeDataFile.ReadLines(path))
         {
             if (!line.StartsWith("# @missing:", StringComparison.Ordinal))
             {

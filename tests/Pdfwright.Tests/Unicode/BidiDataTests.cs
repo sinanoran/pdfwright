@@ -17,7 +17,7 @@ public class BidiDataTests
         foreach (string line in lines)
         {
             string[] parts = line.Split(" *");
-            string actual = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(DataDirectory, parts[1])))).ToLowerInvariant();
+            string actual = Convert.ToHexString(SHA256.HashData(UnicodeDataFile.ReadAllBytes(Path.Combine(DataDirectory, parts[1])))).ToLowerInvariant();
             Assert.True(actual == parts[0], $"{parts[1]} is not the file that was downloaded (a line-ending conversion changes it)");
         }
 

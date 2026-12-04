@@ -15,7 +15,7 @@ public class BreakConformanceTests
     /// <summary>A test row: the code points and, for each boundary (one more than the characters), whether the file says a break lies there.</summary>
     private static IEnumerable<(int[] Text, bool[] Break, string Line)> Rows(string file)
     {
-        foreach (string raw in File.ReadLines(DataFile(file)))
+        foreach (string raw in UnicodeDataFile.ReadLines(DataFile(file)))
         {
             if (raw.Length == 0 || raw[0] == '#')
             {
