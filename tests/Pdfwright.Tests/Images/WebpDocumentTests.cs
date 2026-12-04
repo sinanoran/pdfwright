@@ -95,6 +95,7 @@ public class WebpDocumentTests
         PdfTestKit.AssertQpdfAccepts(pdf, "webp-three-times");
     }
 
+#if !PDFWRIGHT_NO_RENDER
     [Theory]
     [InlineData("yellow_rose.lossless.webp", "yellow_rose.png")]
     [InlineData("tux.lossless.webp", "tux.png")]
@@ -150,4 +151,5 @@ public class WebpDocumentTests
         double mean = (double)sum / drawnLossy.Rgb.Length;
         Assert.True(mean < 4.0, $"the mean difference of the two pages is {mean:F2} levels");
     }
+#endif
 }

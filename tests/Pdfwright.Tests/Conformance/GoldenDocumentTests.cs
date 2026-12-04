@@ -48,6 +48,7 @@ public class GoldenDocumentTests
     [MemberData(nameof(Groups))]
     public void The_short_page_of_a_script_tagged_is_its_golden_file(string group) => Golden.Check($"{group}-short-tagged.pdf", ShortPage(group, tagged: true));
 
+#if !PDFWRIGHT_NO_RENDER
     /// <summary>The tagged page against the render of the untagged one (<c>Renders/&lt;group&gt;-short-p1.png</c>): tagging must not move a pixel.</summary>
     [Theory]
     [MemberData(nameof(Groups))]
@@ -56,6 +57,7 @@ public class GoldenDocumentTests
     /// <summary>The tagged report against the renders of the untagged one (<c>Renders/readme-report-p*.png</c>).</summary>
     [Fact]
     public void The_report_of_the_readme_looks_like_its_stored_render() => RenderGolden.Check("readme-report.pdf", ReadmeReport(tagged: true));
+#endif
 
     [Fact]
     public void The_report_of_the_readme_untagged_is_a_golden_file() => Golden.Check("readme-report.pdf", ReadmeReport(tagged: false));

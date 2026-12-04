@@ -18,12 +18,25 @@
     <OutputType>Exe</OutputType>
     <!-- xunit.v3 runs on Microsoft Testing Platform; this keeps `dotnet test` working. -->
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <!-- The framework the diff tool is built for. eng/net8 sets net8.0, for a machine with only the .NET 8 SDK. -->
+    <GoldenDiffTargetFramework Condition="'$(GoldenDiffTargetFramework)' == ''">net10.0</GoldenDiffTargetFramework>
+    <!-- The render tests (PDFium and Skia through PDFtoImage). eng/net8 turns them off, so its offline feed needs no native renderer. -->
+    <PdfwrightRenderTests Condition="'$(PdfwrightRenderTests)' == ''">true</PdfwrightRenderTests>
+    <DefineConstants Condition="'$(PdfwrightRenderTests)' != 'true'">$(DefineConstants);PDFWRIGHT_NO_RENDER</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Pdfwright\Pdfwright.csproj" />
     <!-- Built before the tests, not referenced: GoldenDiffTests runs the tool as a process. -->
-    <ProjectReference Include="..\..\tools\Pdfwright.GoldenDiff\Pdfwright.GoldenDiff.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net10.0" />
+    <ProjectReference Include="..\..\tools\Pdfwright.GoldenDiff\Pdfwright.GoldenDiff.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=$(GoldenDiffTargetFramework)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PdfwrightRenderTests)' != 'true'">
+    <Compile Remove="Pdf\RenderGolden.cs;Pdf\RenderCompareTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="GoldenDiffTargetFramework" Value="$(GoldenDiffTargetFramework)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,7 +46,7 @@
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="PdfPig" />
-    <PackageReference Include="PDFtoImage" />
+    <PackageReference Include="PDFtoImage" Condition="'$(PdfwrightRenderTests)' == 'true'" />
     <PackageReference Include="HarfBuzzSharp" />
   </ItemGroup>
 
