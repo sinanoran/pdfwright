@@ -129,7 +129,7 @@ public class MixedDirectionExtractionTests
         Assert.DoesNotContain(paragraph.Runs.SelectMany(r => r.Glyphs), g => g.Glyph == 0);
         AssertRunsAreInBidiOrder(c.Text, paragraph, origins);
         // A glyph that only continues a cluster is mapped to U+034F (combining grapheme joiner), which reads as nothing: leave it out.
-        Assert.Equal(c.Text, document.GetPage(1).Text.Replace("͏", string.Empty, StringComparison.Ordinal));
+        Assert.Equal(c.Text, document.GetPage(1).Text.Replace("\u034F", string.Empty, StringComparison.Ordinal));
         PdfTestKit.AssertQpdfAccepts(pdf, "mixed-" + id);
     }
 }

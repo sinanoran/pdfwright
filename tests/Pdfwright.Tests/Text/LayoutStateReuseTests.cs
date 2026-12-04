@@ -15,7 +15,7 @@ public class LayoutStateReuseTests
     private static readonly string[] Pieces =
     [
         "hello", "World", "Row 12 cell 3 text", "price: $9.99", "(a [b] {c})", " ", "-", "1,234.5", "é", "straße", "مرحبا", "العربية", "123", "שלום", "😀", "日本語", "नमस्ते", "สวัสดี", "ก็",
-        "—", "“q”", "­", "Á̂", "‍", "a\u2028b", "́", "\U0001F1E9\U0001F1EA", "ㅎㅏㄴ",
+        "—", "“q”", "\u00AD", "Á̂", "\u200D", "a\u2028b", "́", "\U0001F1E9\U0001F1EA", "ㅎㅏㄴ",
     ];
 
     private static string RandomText(Random random) =>

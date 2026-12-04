@@ -18,12 +18,25 @@
     <OutputType>Exe</OutputType>
     <!-- xunit.v3 runs on Microsoft Testing Platform; this keeps `dotnet test` working. -->
     <TestingPlatformDotnetTestSupport>true</TestingPlatformDotnetTestSupport>
+    <!-- The framework the diff tool is built for. eng/net8 sets net8.0, for a machine with only the .NET 8 SDK. -->
+    <GoldenDiffTargetFramework Condition="'$(GoldenDiffTargetFramework)' == ''">net10.0</GoldenDiffTargetFramework>
+    <!-- The render tests (PDFium and Skia through PDFtoImage). eng/net8 turns them off, so its offline feed needs no native renderer. -->
+    <PdfwrightRenderTests Condition="'$(PdfwrightRenderTests)' == ''">true</PdfwrightRenderTests>
+    <DefineConstants Condition="'$(PdfwrightRenderTests)' != 'true'">$(DefineConstants);PDFWRIGHT_NO_RENDER</DefineConstants>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\Pdfwright\Pdfwright.csproj" />
     <!-- Built before the tests, not referenced: GoldenDiffTests runs the tool as a process. -->
-    <ProjectReference Include="..\..\tools\Pdfwright.GoldenDiff\Pdfwright.GoldenDiff.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=net10.0" />
+    <ProjectReference Include="..\..\tools\Pdfwright.GoldenDiff\Pdfwright.GoldenDiff.csproj" ReferenceOutputAssembly="false" SetTargetFramework="TargetFramework=$(GoldenDiffTargetFramework)" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PdfwrightRenderTests)' != 'true'">
+    <Compile Remove="Pdf\RenderGolden.cs;Pdf\RenderCompareTests.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="GoldenDiffTargetFramework" Value="$(GoldenDiffTargetFramework)" />
   </ItemGroup>
 
   <ItemGroup>
@@ -33,7 +46,7 @@
   <ItemGroup>
     <PackageReference Include="xunit.v3" />
     <PackageReference Include="PdfPig" />
-    <PackageReference Include="PDFtoImage" />
+    <PackageReference Include="PDFtoImage" Condition="'$(PdfwrightRenderTests)' == 'true'" />
     <PackageReference Include="HarfBuzzSharp" />
   </ItemGroup>
 
@@ -49,6 +62,7 @@
     <Compile Include="..\..\tools\Pdfwright.UnicodeGen\BidiDataGenerator.cs" Link="Unicode\BidiDataGenerator.cs" />
     <Compile Include="..\..\tools\Pdfwright.UnicodeGen\PropertyDataGenerator.cs" Link="Unicode\PropertyDataGenerator.cs" />
     <Compile Include="..\..\tools\Pdfwright.UnicodeGen\ScriptDataGenerator.cs" Link="Unicode\ScriptDataGenerator.cs" />
+    <Compile Include="..\..\tools\Pdfwright.UnicodeGen\UnicodeDataFile.cs" Link="Unicode\UnicodeDataFile.cs" />
     <!-- The sample of the documentation is compiled here too, so that a test builds and reads back the very report that the sample program writes. -->
     <Compile Include="..\..\samples\Pdfwright.Samples.Report\ReportSample.cs" Link="Documentation\ReportSample.cs" />
     <!-- The documents of the measuring scenarios are shared source: the allocation-budget tests build exactly what the benchmarks measure. -->

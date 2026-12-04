@@ -72,6 +72,7 @@ public partial class TaggedObjectStreamTests
         }
     }
 
+#if !PDFWRIGHT_NO_RENDER
     /// <summary>
     /// PDFium draws a compressed tagged file (object streams, a predicted cross-reference stream) pixel for pixel as the untagged file of the same
     /// document: tagging adds marked content around the drawing and changes nothing drawn.
@@ -105,6 +106,7 @@ public partial class TaggedObjectStreamTests
             Assert.True(expected[page].Rgb.AsSpan().SequenceEqual(actual[page].Rgb), $"page {page + 1} of {name} is not drawn as the untagged page");
         }
     }
+#endif
 
     [Fact]
     public void A_stream_is_never_put_in_an_object_stream_and_an_object_is_written_once()

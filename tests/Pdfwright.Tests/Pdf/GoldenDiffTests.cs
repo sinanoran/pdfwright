@@ -1,5 +1,6 @@
 using Pdfwright.Tests.Document;
 using System.Diagnostics;
+using System.Reflection;
 
 namespace Pdfwright.Tests.Pdf;
 
@@ -14,7 +15,9 @@ public class GoldenDiffTests
         // .../tests/Pdfwright.Tests/Golden -> the repository root, and the tool's output folder of the configuration this test was built in.
         string root = Path.GetFullPath(Path.Combine(Golden.Folder, "..", "..", ".."));
         string configuration = new DirectoryInfo(AppContext.BaseDirectory).Parent!.Name;
-        string path = Path.Combine(root, "tools", "Pdfwright.GoldenDiff", "bin", configuration, "net10.0", "Pdfwright.GoldenDiff.dll");
+        string framework = typeof(GoldenDiffTests).Assembly.GetCustomAttributes<AssemblyMetadataAttribute>()
+            .Single(a => a.Key == "GoldenDiffTargetFramework").Value!;
+        string path = Path.Combine(root, "tools", "Pdfwright.GoldenDiff", "bin", configuration, framework, "Pdfwright.GoldenDiff.dll");
         Assert.True(File.Exists(path), $"the diff tool was not built: {path}");
         return path;
     }

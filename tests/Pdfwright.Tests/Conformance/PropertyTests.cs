@@ -13,7 +13,7 @@ public class PropertyTests
 {
     private static readonly IReadOnlyList<PageCorpus> Corpora = PageCorpus.LoadAll();
 
-    private static readonly string[] Punctuation = [".", ",", ";", ":", "(", ")", "\"", "-", "+", "%", "/", "‏", "‎", "‌"];
+    private static readonly string[] Punctuation = [".", ",", ";", ":", "(", ")", "\"", "-", "+", "%", "/", "\u200F", "\u200E", "\u200C"];
 
     /// <summary>A word of 1 to 10 characters of one alphabet; a mark or a vowel sign may land first, which is the point.</summary>
     private static string Word(Random random, string alphabet)

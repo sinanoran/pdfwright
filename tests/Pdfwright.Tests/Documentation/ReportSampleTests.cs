@@ -22,7 +22,7 @@ public class ReportSampleTests
 
         byte[] pdf = stream.ToArray();
         using UglyToad.PdfPig.PdfDocument read = UglyToad.PdfPig.PdfDocument.Open(pdf);
-        string[] pages = [.. read.GetPages().Select((Page p) => p.Text.Replace("͏", string.Empty, StringComparison.Ordinal))];
+        string[] pages = [.. read.GetPages().Select((Page p) => p.Text.Replace("\u034F", string.Empty, StringComparison.Ordinal))];
         Assert.True(pages.Length >= 3, "The report runs over several pages.");
         Assert.Empty(document.Diagnostics.MissingGlyphs);
         Assert.Empty(document.Diagnostics.MissingFamilies);

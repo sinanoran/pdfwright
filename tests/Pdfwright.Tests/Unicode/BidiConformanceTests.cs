@@ -1,5 +1,6 @@
 using System.Globalization;
 using Pdfwright.Unicode;
+using Pdfwright.UnicodeGen;
 
 namespace Pdfwright.Tests.Unicode;
 
@@ -56,11 +57,16 @@ public class BidiConformanceTests
     [Fact]
     public void BidiTest_txt_passes_on_every_row()
     {
+        if (!UnicodeDataFile.Exists(DataFile("BidiTest.txt")))
+        {
+            Assert.Skip("BidiTest.txt is not in this copy of the repository; it runs in CI.");
+        }
+
         int rows = 0;
         List<string> failures = [];
         string expectedLevels = string.Empty;
         string expectedOrder = string.Empty;
-        foreach (string raw in File.ReadLines(DataFile("BidiTest.txt")))
+        foreach (string raw in UnicodeDataFile.ReadLines(DataFile("BidiTest.txt")))
         {
             if (raw.Length == 0 || raw[0] == '#')
             {
@@ -106,9 +112,14 @@ public class BidiConformanceTests
     [Fact]
     public void BidiCharacterTest_txt_passes_on_every_row()
     {
+        if (!UnicodeDataFile.Exists(DataFile("BidiCharacterTest.txt")))
+        {
+            Assert.Skip("BidiCharacterTest.txt is not in this copy of the repository; it runs in CI.");
+        }
+
         int rows = 0;
         List<string> failures = [];
-        foreach (string raw in File.ReadLines(DataFile("BidiCharacterTest.txt")))
+        foreach (string raw in UnicodeDataFile.ReadLines(DataFile("BidiCharacterTest.txt")))
         {
             if (raw.Length == 0 || raw[0] == '#')
             {

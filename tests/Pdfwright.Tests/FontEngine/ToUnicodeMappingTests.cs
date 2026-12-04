@@ -38,7 +38,7 @@ public class ToUnicodeMappingTests
             b = font.UseGlyph(font.Font.GlyphForCodePoint('x'), null);
         });
 
-        Assert.Equal("͏", PdfEmbeddedFont.ContinuationText);
+        Assert.Equal("\u034F", PdfEmbeddedFont.ContinuationText);
         Assert.Contains($"<{Hex(a)}> <00650301>", map, StringComparison.Ordinal);
         Assert.Contains($"<{Hex(b)}> <034F>", map, StringComparison.Ordinal);
         Assert.DoesNotContain($"<{Hex(b)}> <>", map, StringComparison.Ordinal);

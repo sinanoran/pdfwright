@@ -518,7 +518,9 @@ public class PdfUAValidationTests
         List<(string Name, byte[] Pdf)> files = [.. Directory.GetFiles(Golden.Folder, "*-tagged.pdf")
             .Order(StringComparer.Ordinal)
             .Select(path => (Path.GetFileNameWithoutExtension(path), File.ReadAllBytes(path)))];
-        Assert.Equal(11, files.Count);
+        // A copy of the repository may hold only the hash of some goldens (see Golden.Check); those are checked in CI.
+        int hashOnly = Directory.GetFiles(Golden.Folder, "*-tagged.pdf.sha256").Count(f => !File.Exists(f[..^".sha256".Length]));
+        Assert.Equal(11, files.Count + hashOnly);
         foreach ((string name, byte[] pdf) in files)
         {
             _ = TaggedFlowTests.Read(pdf);
@@ -530,6 +532,10 @@ public class PdfUAValidationTests
         IReadOnlyDictionary<string, VeraPdf.Result> results = VeraPdf.Validate(files);
         List<string> failures = [.. results.Values.Where(r => !r.Compliant).Select(r => r.ToString())];
         Assert.True(failures.Count == 0, string.Join("\n", failures));
+        if (hashOnly > 0)
+        {
+            Assert.Skip($"{hashOnly} tagged goldens are only hashes in this copy of the repository; CI checks them.");
+        }
     }
 
     [Theory]

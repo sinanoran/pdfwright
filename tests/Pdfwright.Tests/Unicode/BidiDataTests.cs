@@ -14,19 +14,35 @@ public class BidiDataTests
     {
         string[] lines = File.ReadAllLines(Path.Combine(DataDirectory, "SHA256SUMS"));
         Assert.True(lines.Length >= 5);
+        List<string> missing = [];
         foreach (string line in lines)
         {
             string[] parts = line.Split(" *");
-            string actual = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(Path.Combine(DataDirectory, parts[1])))).ToLowerInvariant();
+            if (!UnicodeDataFile.Exists(Path.Combine(DataDirectory, parts[1])))
+            {
+                missing.Add(parts[1]);
+                continue;
+            }
+
+            string actual = Convert.ToHexString(SHA256.HashData(UnicodeDataFile.ReadAllBytes(Path.Combine(DataDirectory, parts[1])))).ToLowerInvariant();
             Assert.True(actual == parts[0], $"{parts[1]} is not the file that was downloaded (a line-ending conversion changes it)");
         }
 
         Assert.True(File.Exists(Path.Combine(TestPaths.RepositoryRoot, "data", "unicode", "LICENSE-UNICODE.txt")));
+        if (missing.Count > 0)
+        {
+            Assert.Skip($"Not in this copy of the repository, so not checked: {string.Join(", ", missing)}.");
+        }
     }
 
     [Fact]
     public void The_generated_tables_are_what_the_generator_makes_of_the_data()
     {
+        if (!UnicodeDataFile.Exists(Path.Combine(DataDirectory, "UnicodeData.txt")))
+        {
+            Assert.Skip("UnicodeData.txt is not in this copy of the repository; the tables are checked in CI.");
+        }
+
         string committed = File.ReadAllText(Path.Combine(TestPaths.RepositoryRoot, "src", "Pdfwright", "Unicode", "BidiTables.g.cs")).Replace("\r\n", "\n", StringComparison.Ordinal);
 
         Assert.Equal(BidiDataGenerator.Generate(DataDirectory), committed);

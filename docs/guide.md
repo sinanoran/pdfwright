@@ -534,7 +534,7 @@ PdfDocument document = new(new PdfDocumentOptions
 });
 ```
 
-Or keep the footer a right-to-left line and put the numbers inside a left-to-right isolate, written `⁦` and `⁩` in C# (U+2066 and U+2069):
+Or keep the footer a right-to-left line and put the numbers inside a left-to-right isolate, written `\u2066` and `\u2069` in C# (U+2066 and U+2069):
 
 <!-- snippet: guide-rtl-footer-isolate -->
 ```csharp
@@ -544,7 +544,7 @@ PdfDocument document = new(new PdfDocumentOptions
     DefaultStyle = new TextStyle { Family = "Noto Sans Arabic", Language = "ar" },
     Direction = TextDirection.RightToLeft,
     // "Page" and the numbers: the numbers sit inside a left-to-right isolate (U+2066 ... U+2069), so "1 / 3" keeps its order, and the footer stays a right-to-left line.
-    Footer = page => new Paragraph($"صفحة ⁦{page.Number} / {page.Count}⁩"),
+    Footer = page => new Paragraph($"صفحة \u2066{page.Number} / {page.Count}\u2069"),
 });
 ```
 

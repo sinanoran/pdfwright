@@ -1,5 +1,6 @@
 using System.Globalization;
 using Pdfwright.Unicode;
+using Pdfwright.UnicodeGen;
 
 namespace Pdfwright.Tests.Unicode;
 
@@ -136,7 +137,7 @@ public class BidiApiTests
     {
         // An independent read of DerivedBidiClass.txt: the explicit lines, not the @missing defaults the generator also uses.
         int checkedCodePoints = 0;
-        foreach (string raw in File.ReadLines(Path.Combine(TestPaths.RepositoryRoot, "data", "unicode", "18.0.0", "DerivedBidiClass.txt")))
+        foreach (string raw in UnicodeDataFile.ReadLines(Path.Combine(TestPaths.RepositoryRoot, "data", "unicode", "18.0.0", "DerivedBidiClass.txt")))
         {
             string line = raw.Split('#')[0].Trim();
             if (line.Length == 0)

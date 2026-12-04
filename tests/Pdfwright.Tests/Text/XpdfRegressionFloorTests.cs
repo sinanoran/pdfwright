@@ -41,7 +41,7 @@ public class XpdfRegressionFloorTests
         StringBuilder kept = new();
         foreach (char c in text.Normalize(NormalizationForm.FormC))
         {
-            if (c is >= '‪' and <= '‮' or '‎' or '‏' or '͏')
+            if (c is >= '\u202A' and <= '\u202E' or '\u200E' or '\u200F' or '\u034F')
             {
                 continue;
             }

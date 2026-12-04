@@ -1,5 +1,6 @@
 using System.Globalization;
 using Pdfwright.Unicode;
+using Pdfwright.UnicodeGen;
 
 namespace Pdfwright.Tests.Unicode;
 
@@ -175,7 +176,7 @@ public class AsciiBreakTests
         int graphemeRows = 0;
         foreach (string file in new[] { "LineBreakTest.txt", "GraphemeBreakTest.txt" })
         {
-            foreach (string raw in File.ReadLines(Path.Combine(TestPaths.RepositoryRoot, "data", "unicode", "18.0.0", file)))
+            foreach (string raw in UnicodeDataFile.ReadLines(Path.Combine(TestPaths.RepositoryRoot, "data", "unicode", "18.0.0", file)))
             {
                 if (raw.Length == 0 || raw[0] == '#')
                 {
